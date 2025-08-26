@@ -8,7 +8,7 @@ const HeroText = () => {
     visible: { opacity: 1, x: 0 },
   };
   // Typing animation for 'UI/UX Designer'
-  const typingText = "UI/UX Designer";
+  const typingText = "Backend Developer and Aspiring Blockchain Developer";
   const [typed, setTyped] = useState("");
   useEffect(() => {
     let i = 0;
@@ -43,7 +43,7 @@ const HeroText = () => {
       <h1
         className="text-5xl md:text-7xl font-black text-white mb-4"
       >
-        Hi I'm Christelle!
+        Carts Here!
       </h1>
       <p
         className="text-3xl md:text-4xl font-semibold text-neutral-300 mb-6"
