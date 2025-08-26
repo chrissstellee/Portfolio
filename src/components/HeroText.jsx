@@ -1,4 +1,4 @@
-import { FlipWords } from "./FlipWords";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 
 const HeroText = () => {
@@ -7,94 +7,54 @@ const HeroText = () => {
     hidden: { opacity: 0, x: -50 },
     visible: { opacity: 1, x: 0 },
   };
+  // Typing animation for 'UI/UX Designer'
+  const typingText = "UI/UX Designer";
+  const [typed, setTyped] = useState("");
+  useEffect(() => {
+    let i = 0;
+    let direction = "forward";
+    let timeout;
+    function typeLoop() {
+      if (direction === "forward") {
+        setTyped(typingText.slice(0, i + 1));
+        i++;
+        if (i === typingText.length) {
+          direction = "backward";
+          timeout = setTimeout(typeLoop, 1200); // pause before erasing
+          return;
+        }
+      } else {
+        setTyped(typingText.slice(0, i - 1));
+        i--;
+        if (i === 0) {
+          direction = "forward";
+          timeout = setTimeout(typeLoop, 400); // pause before typing again
+          return;
+        }
+      }
+      timeout = setTimeout(typeLoop, 80);
+    }
+    typeLoop();
+    return () => clearTimeout(timeout);
+  }, []);
+
   return (
-    <div className="z-10 mt-20 text-center md:mt-40 md:text-left rounded-3xl bg-clip-text">
-      {/* Desktop View */}
-      <div className="flex-col hidden md:flex c-space">
-        <motion.h1
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi I'm Ali
-        </motion.h1>
-        <div className="flex flex-col items-start">
-          <motion.p
-            className="text-5xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            A Developer <br /> Dedicated to Crafting
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-black text-white text-8xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Solutions
-          </motion.p>
-        </div>
-      </div>
-      {/* Mobile View */}
-      <div className="flex- flex-col space-y-6 md:hidden">
-        <motion.p
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi,I'm Ali
-        </motion.p>
-        <div>
-          <motion.p
-            className="text-5xl font-black text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            Building
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-bold text-white text-7xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-black text-neutral300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Applications
-          </motion.p>
-        </div>
-      </div>
+    <div className="z-10 mt-20 md:mt-40 text-center rounded-3xl bg-clip-text flex flex-col items-center justify-center">
+      <h1
+        className="text-5xl md:text-7xl font-black text-white mb-4"
+      >
+        Hi I'm Christelle!
+      </h1>
+      <p
+        className="text-3xl md:text-4xl font-semibold text-neutral-300 mb-6"
+      >
+        Your <span style={{ whiteSpace: "pre" }}>{typed}<span className="animate-pulse">|</span></span>
+      </p>
+      <p
+        className="max-w-2xl text-lg md:text-2xl text-neutral-300 font-medium mx-auto"
+      >
+        I design clean, modern, and user-friendly interfaces that help businesses stand out and convert more users. From landing pages to full mobile apps, I turn ideas into pixel-perfect designs—fast.
+      </p>
     </div>
   );
 };
